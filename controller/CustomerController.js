@@ -82,5 +82,6 @@ $("#btn-get-all-customers").click(() => {
     loadCustomerTable(getAllCustomers());
 });
 
+// Ensure initial customers are loaded when page is shown
 loadCustomerTable();
 
