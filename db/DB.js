@@ -1,5 +1,11 @@
-// Shared in-memory "database" for demo (customers, items, orders)
+// importing model classes
+import Customer from "../model/Customer.js";
+import Item from "../model/Item.js";
+import Order from "../model/Order.js";
+import OrderDetail from "../model/OrderDetail.js";
+import { generateNextID } from "../model/Util.js";
 
+// In-memory data arrays (like tables)
 let customer_array = [];
 let item_array = [];
 let order_array = [];
@@ -42,43 +48,59 @@ order_array.push(new Order(
   [ new OrderDetail("P004", "Coconut Oil 1L", 1200, 1, 1200) ]
 ));
 
-// Helpers
-const generateNextID = (array, prefix) => {
-    if (!array || array.length === 0) return prefix + "001";
-    const last = array[array.length - 1];
-    let lastID = last.id || last.code || last.orderId || last.orderId;
-    if (!lastID) {
-        // fallback: parse last element properties
-        lastID = Object.values(last).find(v => typeof v === 'string' && v.startsWith(prefix)) || (prefix + "000");
-    }
-    const number = parseInt(lastID.substring(prefix.length)) + 1;
-    return prefix + number.toString().padStart(3, '0');
-};
-
+/* ------------------------------
+   Customer APIs
+--------------------------------*/
 const getCustomerByID = (id) => customer_array.find(c => c.id === id);
-const getItemByCode = (code) => item_array.find(i => i.code === code);
 
 const searchCustomers = (query) => {
-    if (!query) return [...customer_array];
-    const q = (""+query).toLowerCase();
-    return customer_array.filter(c => (c.id && c.id.toLowerCase().includes(q)) || (c.name && c.name.toLowerCase().includes(q)));
+  if (!query) return [...customer_array];
+  const q = query.toLowerCase();
+  return customer_array.filter(c =>
+    c.id.toLowerCase().includes(q) ||
+    c.name.toLowerCase().includes(q)
+  );
 };
 
 const getAllCustomers = () => [...customer_array];
 
+/* ------------------------------
+   Item APIs
+--------------------------------*/
+const getItemByCode = (code) => item_array.find(i => i.code === code);
+
 const searchItems = (query) => {
-    if (!query) return [...item_array];
-    const q = (""+query).toLowerCase();
-    return item_array.filter(i => (i.code && i.code.toLowerCase().includes(q)) || (i.name && i.name.toLowerCase().includes(q)));
+  if (!query) return [...item_array];
+  const q = query.toLowerCase();
+  return item_array.filter(i =>
+    i.code.toLowerCase().includes(q) ||
+    i.name.toLowerCase().includes(q)
+  );
 };
 
 const getAllItems = () => [...item_array];
 
+/* ------------------------------
+   Order APIs
+--------------------------------*/
 const searchOrders = (query) => {
-    if (!query) return [...order_array];
-    const q = (""+query).toLowerCase();
-    return order_array.filter(o => (o.orderId && o.orderId.toLowerCase().includes(q)) || (o.customerId && o.customerId.toLowerCase().includes(q)));
+  if (!query) return [...order_array];
+  const q = query.toLowerCase();
+  return order_array.filter(o =>
+    o.orderId.toLowerCase().includes(q) ||
+    o.customerId.toLowerCase().includes(q)
+  );
 };
 
 const getAllOrders = () => [...order_array];
 
+/* ------------------------------
+    Exports
+--------------------------------*/
+export {
+  customer_array, item_array, order_array, order_cart,
+  getCustomerByID, searchCustomers, getAllCustomers,
+  getItemByCode, searchItems, getAllItems,
+  searchOrders, getAllOrders,
+  generateNextID
+};
