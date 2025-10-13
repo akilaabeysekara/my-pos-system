@@ -1,148 +1,86 @@
-import { customer_array } from "../db/DB.js"
-import Customer from "../model/Customer.js"
+const loadCustomerTable = (customers = customer_array) => {
+    $("#customer-table-body").empty();
+    customers.forEach((customer, index) => {
+        const tr = `
+            <tr>
+                <td>${customer.id}</td>
+                <td>${customer.name}</td>
+                <td>${customer.address}</td>
+                <td>${parseFloat(customer.salary).toFixed(2)}</td>
+                <td>
+                    <button class="btn btn-warning btn-sm btn-edit-customer" data-index="${index}">Edit</button>
+                    <button class="btn btn-danger btn-sm btn-delete-customer" data-index="${index}">Delete</button>
+                </td>
+            </tr>`;
+        $("#customer-table-body").append(tr);
+    });
+};
 
-const cleanForm = () => {
-  $("#customer-id").val("")
-  $("#customer-name").val("")
-  $("#customer-address").val("")
-  $("#customer-salary").val("")
-}
-
-const cusromer = new Customer("C001", "Kasun Silva", "Galle", "45000")
-const cusromer2 = new Customer("C002", "Sahan Perera", "Colombo", "47000")
-const cusromer3 = new Customer("C003", "Nimal Mendis", "Matara", "55000")
-customer_array.push(cusromer)
-customer_array.push(cusromer2)
-customer_array.push(cusromer3)
-
-const loadTable = () => {
-  $("#customer-table-body").empty()
-  customer_array.forEach((customer, index) => {
-    const dataElement = `
-    <tr>
-      <td>${customer.id}</td>
-      <td>${customer.name}</td>
-      <td>${customer.address}</td>
-      <td>${customer.salary}</td>
-      <td>
-        <button class="btn btn-warning btn-edit" data-index="${index}">Edit</button>
-        <button class="btn btn-danger btn-delete" data-index="${index}">Delete</button>
-      </td>
-    </tr>`
-
-    $("#customer-table-body").append(dataElement)
-  })
-}
-
-$(document).on("click", ".btn-delete", function () {
-  const index = $(this).data("index")
-
-  const res = confirm(`Are you sure you want to delete ?`)
-  if (res) {
-    customer_array.splice(index, 1)
-    loadTable()
-  }
-})
-
-$(document).on("click", ".btn-edit", function () {
-  const index = $(this).data("index")
-
-  const customer = customer_array[index]
-
-  $("#customer-modal-title").text("Edit Customer")
-  $("#customer-id").val(customer.id)
-  $("#customer-name").val(customer.name)
-  $("#customer-address").val(customer.address)
-  $("#customer-salary").val(customer.salary)
-  $("#edit-index").val(index)
-  $("#btn-customer-save").text("Update")
-
-  // const modal = new bootstrap.Modal(
-  //   document.getElementById("customer-form-modal")
-  // )
-  // modal.show()
-  const modalEl = document.getElementById("customer-form-modal")
-  const modal = bootstrap.Modal.getOrCreateInstance(modalEl)
-  modal.show()
-})
-
-// $(document).ready(() => {
-//   // delete -> .btn-delete
-
-//   $(".btn-edit").on("click", function (e) {
-//     const index = $(this).data("index")
-
-//     const customer = customer_array[index]
-
-//     $("#customer-modal-title").text("Edit Customer")
-//     $("#customer-id").val(customer.id)
-//     $("#customer-name").val(customer.name)
-//     $("#customer-address").val(customer.address)
-//     $("#customer-salary").val(customer.salary)
-//     $("#edit-index").val(index)
-//     $("#btn-customer-save").text("Update")
-
-//     // const modal = new bootstrap.Modal(
-//     //   document.getElementById("customer-form-modal")
-//     // )
-//     // modal.show()
-//     const modalEl = document.getElementById("customer-form-modal")
-//     const modal = bootstrap.Modal.getOrCreateInstance(modalEl)
-//     modal.show()
-//   })
-// })
-
+// open modal
 $("#btn-customer-modal-open").click(() => {
-  $("#customer-modal-title").text("Add Customer")
-  $("#edit-index").val("")
-  $("#btn-customer-save").text("Save")
+    $("#customer-modal-title").text("Add Customer");
+    $("#edit-customer-index").val("");
+    $("#btn-customer-save").text("Save");
+    $("#customer-id").val(generateNextID(customer_array, "C"));
+    $("#customer-name,#customer-address,#customer-salary").val("");
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("customer-form-modal")).show();
+});
 
-  $("#customer-id").val("")
-  $("#customer-name").val("")
-  $("#customer-address").val("")
-  $("#customer-salary").val("")
+$(document).on("click", ".btn-edit-customer", function () {
+    const index = $(this).data("index");
+    const customer = customer_array[index];
+    $("#customer-modal-title").text("Edit Customer");
+    $("#customer-id").val(customer.id);
+    $("#customer-name").val(customer.name);
+    $("#customer-address").val(customer.address);
+    $("#customer-salary").val(customer.salary);
+    $("#edit-customer-index").val(index);
+    $("#btn-customer-save").text("Update");
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("customer-form-modal")).show();
+});
 
-  const modalEl = document.getElementById("customer-form-modal")
-  const modal = bootstrap.Modal.getOrCreateInstance(modalEl)
-  modal.show()
-})
+$(document).on("click", ".btn-delete-customer", function () {
+    const index = $(this).data("index");
+    if (confirm(`Delete customer ${customer_array[index].id}?`)) {
+        customer_array.splice(index, 1);
+        loadCustomerTable();
+    }
+});
 
-$("#btn-customer-save").on("click", (e) => {
-  e.preventDefault()
+// Save/Update
+$("#btn-customer-save").click(() => {
+    const id = $("#customer-id").val();
+    const name = $("#customer-name").val();
+    const address = $("#customer-address").val();
+    const salary = parseFloat($("#customer-salary").val());
 
-  const customer_id = $("#customer-id").val()
-  const customer_name = $("#customer-name").val()
-  const customer_address = $("#customer-address").val()
-  const customer_salary = $("#customer-salary").val()
+    if (!id || !name || !address || isNaN(salary)) {
+        alert("All fields required!");
+        return;
+    }
 
-  if (!customer_id || !customer_name || !customer_address || !customer_salary) {
-    alert("All field required..!")
-    return
-  }
+    const newCustomer = new Customer(id, name, address, salary);
+    const editIndex = $("#edit-customer-index").val();
+    if (editIndex === "") {
+        customer_array.push(newCustomer);
+    } else {
+        customer_array[editIndex] = newCustomer;
+    }
 
-  // regex
-  //   customer_array.length +1 - new id
+    loadCustomerTable();
+    bootstrap.Modal.getInstance(document.getElementById("customer-form-modal")).hide();
+});
 
-  const cusromer = new Customer(
-    customer_id,
-    customer_name,
-    customer_address,
-    customer_salary
-  )
+// Search & Get All hooks
+$("#btn-customer-search").click(() => {
+    const q = $("#customer-search-input").val();
+    const results = searchCustomers(q);
+    loadCustomerTable(results);
+});
 
-  const editIndex = $("#edit-index").val()
-  if (editIndex === "") {
-    customer_array.push(cusromer)
-  } else {
-    customer_array[editIndex] = cusromer
-  }
+$("#btn-get-all-customers").click(() => {
+    loadCustomerTable(getAllCustomers());
+});
 
-  loadTable()
-  // cleanForm()
+loadCustomerTable();
 
-  const modalEl = document.getElementById("customer-form-modal")
-  const modal = bootstrap.Modal.getInstance(modalEl)
-  modal.hide()
-})
-
-loadTable()
