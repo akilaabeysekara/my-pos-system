@@ -67,60 +67,58 @@
       </div>
     </section>
 
-    <!-- customer page -->
-    <section id="customer-page" class="page">
-        <!-- CUstomer form modal toggle button -->
-        <button id="btn-customer-modal-open" class="btn btn-success">
-            <!-- data-bs-toggle="modal" data-bs-target="#customer-form-modal" -->
-            + Add Customer
-        </button>
-        <!-- Customer form modal -->
-        <div class="modal fade" id="customer-form-modal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 id="customer-modal-title">Add Customer</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form class="d-flex flex-column gap-2">
-                            <input id="edit-index" type="hidden" />
-                            <input id="customer-id" type="text" placeholder="id" class="px-4 py-1" />
-                            <input id="customer-name" type="text" placeholder="name" class="px-4 py-1" />
-                            <input id="customer-address" type="text" placeholder="address" class="px-4 py-1" />
-                            <input id="customer-salary" type="number" placeholder="salary" class="px-4 py-1" />
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-
-                        <button id="btn-customer-save" class="btn btn-primary" type="button">Save</button>
-                    </div>
-                </div>
-            </div>
+    <!-- CUSTOMER PAGE -->
+    <section id="customer-page" class="page" style="display:none;">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
+        <h3 class="fw-bold text-primary">Customer Management</h3>
+        <div class="d-flex gap-2 w-100 w-md-auto">
+          <input id="customer-search-input" class="form-control" placeholder="Search by ID or name">
+          <button id="btn-customer-search" class="btn btn-outline-primary">Search</button>
+          <button id="btn-get-all-customers" class="btn btn-primary">Get All Customers</button>
         </div>
+      </div>
 
-        <div class="mt-2">
-            <div class="w-100">
-                <table class="table table-bordered table-striped">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>Id</th>
-                            <th>Name</th>
-                            <th>Address</th>
-                            <th>Salary</th>
-                            <th style="width: 150px;">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="customer-table-body"></tbody>
-                </table>
-            </div>
-        </div>
+      <div class="d-flex justify-content-end mb-2">
+        <button class="btn btn-success" id="btn-customer-modal-open">+ Add Customer</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-striped table-bordered text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th><th>Name</th><th>Address</th><th>Salary</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="customer-table-body"></tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- item page -->
+    <!-- ITEM PAGE -->
     <section id="item-page" class="page">
-        item
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
+          <h3 class="fw-bold text-primary">Item Management</h3>
+          <div class="d-flex gap-2 w-100 w-md-auto">
+            <input id="item-search-input" class="form-control" placeholder="Search by ID or name">
+            <button id="btn-item-search" class="btn btn-outline-primary">Search</button>
+            <button id="btn-get-all-items" class="btn btn-primary">Get All Items</button>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end mb-2">
+          <button class="btn btn-success" id="btn-item-modal-open">+ Add Item</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-bordered text-center align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="item-table-body"></tbody>
+          </table>
+        </div>
     </section>
 
     <!-- order page -->
