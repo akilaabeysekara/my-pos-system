@@ -67,6 +67,7 @@
       </div>
     </section>
 
+
     <!-- CUSTOMER PAGE -->
     <section id="customer-page" class="page" style="display:none;">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
@@ -93,32 +94,31 @@
         </table>
       </div>
     </section>
+    
 
     <!-- ITEM PAGE -->
-    <section id="item-page" class="page">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
-          <h3 class="fw-bold text-primary">Item Management</h3>
-          <div class="d-flex gap-2 w-100 w-md-auto">
-            <input id="item-search-input" class="form-control" placeholder="Search by ID or name">
-            <button id="btn-item-search" class="btn btn-outline-primary">Search</button>
-            <button id="btn-get-all-items" class="btn btn-primary">Get All Items</button>
-          </div>
+    <section id="item-page" class="page" style="display:none;">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
+        <h3 class="fw-bold text-primary">Item Management</h3>
+        <div class="d-flex gap-2 w-100 w-md-auto">
+          <input id="item-search-input" class="form-control" placeholder="Search by code or name">
+          <button id="btn-item-search" class="btn btn-outline-primary">Search</button>
+          <button id="btn-get-all-items" class="btn btn-primary">Get All Items</button>
         </div>
+      </div>
 
-        <div class="d-flex justify-content-end mb-2">
-          <button class="btn btn-success" id="btn-item-modal-open">+ Add Item</button>
-        </div>
+      <div class="d-flex justify-content-end mb-2">
+        <button class="btn btn-success" id="btn-item-modal-open">+ Add Item</button>
+      </div>
 
-        <div class="table-responsive">
-          <table class="table table-striped table-bordered text-center align-middle">
-            <thead class="table-dark">
-              <tr>
-                <th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="item-table-body"></tbody>
-          </table>
-        </div>
+      <div class="table-responsive">
+        <table class="table table-striped table-bordered text-center align-middle">
+          <thead class="table-dark">
+            <tr><th>Code</th><th>Name</th><th>Price</th><th>Qty</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="item-table-body"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- order page -->
