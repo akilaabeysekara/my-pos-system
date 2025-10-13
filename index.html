@@ -237,7 +237,7 @@
     </section>
 
     </main>
-    
+
 
   <!-- MODALS: Customer & Item -->
   <!-- Customer Modal -->
@@ -258,6 +258,29 @@
         <div class="modal-footer">
           <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
           <button id="btn-customer-save" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Item Modal -->
+  <div class="modal fade" id="item-form-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="item-modal-title">Add Item</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="edit-item-index">
+          <div class="mb-3"><label>Code</label><input id="item-code" class="form-control" readonly></div>
+          <div class="mb-3"><label>Name</label><input id="item-name" class="form-control"></div>
+          <div class="mb-3"><label>Price</label><input id="item-price" type="number" class="form-control"></div>
+          <div class="mb-3"><label>Qty</label><input id="item-qty" type="number" class="form-control"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="btn-item-save" class="btn btn-primary">Save</button>
         </div>
       </div>
     </div>
