@@ -122,7 +122,7 @@
     </section>
 
 
-    
+
     <!-- ORDER PAGE -->
     <section id="order-page" class="page" style="display:none;">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
@@ -236,8 +236,32 @@
       </div>
     </section>
 
-
     </main>
+    
+
+  <!-- MODALS: Customer & Item -->
+  <!-- Customer Modal -->
+  <div class="modal fade" id="customer-form-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="customer-modal-title">Add Customer</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="edit-customer-index">
+          <div class="mb-3"><label>ID</label><input id="customer-id" class="form-control" readonly></div>
+          <div class="mb-3"><label>Name</label><input id="customer-name" class="form-control"></div>
+          <div class="mb-3"><label>Address</label><input id="customer-address" class="form-control"></div>
+          <div class="mb-3"><label>Salary</label><input id="customer-salary" type="number" class="form-control"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="btn-customer-save" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
     <script src="assets/lib/jQuery/jquery-3.6.4.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
