@@ -12,24 +12,20 @@
 
 <body>
 
-    <!-- SIGN-IN -->
-    <div id="signin-screen" class="vh-100 d-flex align-items-center justify-content-center bg-overlay">
-    <div class="card w-100 mw-450 p-4 shadow">
-      <h4 class="mb-3 text-center">Sign in to Akila POS</h4>
-      <div class="mb-2">
-        <label class="form-label">Username</label>
-        <input id="signin-username" class="form-control" placeholder="Enter username (e.g., admin)">
-      </div>
-      <div class="mb-3">
-        <label class="form-label">Password</label>
-        <input id="signin-password" type="password" class="form-control" placeholder="Enter password">
-      </div>
-      <div class="d-flex gap-2 justify-content-end">
-        <button id="btn-signin" class="btn btn-success">Sign in</button>
-      </div>
-      <small class="text-muted mt-3 d-block">Enter UserName & Password to Sing-in</small>
+<!-- Sign-In Screen -->
+<section id="signin-screen" class="vh-100 d-flex align-items-center justify-content-center bg-light">
+    <div class="card shadow p-4" style="width: 320px;">
+        <h4 class="text-center mb-3 text-pos-green">Akila POS Login</h4>
+        <div class="form-group mb-3">
+            <input type="text" id="signin-username" class="form-control" placeholder="Username" autofocus>
+        </div>
+        <div class="form-group mb-3">
+            <input type="password" id="signin-password" class="form-control" placeholder="Password">
+        </div>
+        <button id="btn-signin" class="btn bg-pos-green w-100">Sign In</button>
     </div>
-</div>
+</section>
+
 
     <!-- NAVBAR -->
     <nav id="main-nav" class="navbar navbar-expand-lg navbar-dark bg-dark" style="display:none;">
