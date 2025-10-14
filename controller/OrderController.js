@@ -1,24 +1,24 @@
+import Order from "../model/Order.js";
+import OrderDetail from "../model/OrderDetail.js";
+import { generateNextID } from "../model/Util.js";
+import { customer_array, item_array, order_array, getCustomerByID, getItemByCode, searchOrders, getAllOrders } from "../db/DB.js";
+import { loadItemTable } from "./ItemController.js";
 
-let currentOrderDetails = [];
+export function initializeOrderPage() {
+  $("#orderId").val(generateNextID(order_array, "D"));
+  $("#orderDate").val(new Date().toISOString().slice(0,10));
 
-// Initialize order page and selects
-const initializeOrderPage = () => {
-    $("#orderId").val(generateNextID(order_array, "D"));
-    $("#orderDate").val(new Date().toISOString().slice(0,10));
+  $("#orderCustomer").empty().append('<option selected disabled>Select Customer</option>');
+  customer_array.forEach(c => $("#orderCustomer").append(`<option value="${c.id}">${c.id} - ${c.name}</option>`));
 
-    // Populate customer select
-    $("#orderCustomer").empty().append('<option selected disabled>Select Customer</option>');
-    customer_array.forEach(c => $("#orderCustomer").append(`<option value="${c.id}">${c.id} - ${c.name}</option>`));
+  $("#orderItem").empty().append('<option selected disabled>Select Item</option>');
+  item_array.forEach(i => $("#orderItem").append(`<option value="${i.code}">${i.code} - ${i.name}</option>`));
 
-    // Populate item select
-    $("#orderItem").empty().append('<option selected disabled>Select Item</option>');
-    item_array.forEach(i => $("#orderItem").append(`<option value="${i.code}">${i.code} - ${i.name}</option>`));
+  currentOrderDetails = [];
+  loadCartTable();
+  renderOrdersTable([]);
+}
 
-    $("#order-qty").val(1);
-    currentOrderDetails = [];
-    loadCartTable();
-    renderOrdersTable([]);
-};
 
 // When customer selected fill name
 $("#orderCustomer").change(function() {

@@ -6,10 +6,8 @@ body, html {
 }
 
 .page { 
-    padding-top: 1rem; 
-    padding-bottom: 1rem; 
-    height: 1580px;      /* fixed height */
-    width: 1350px;       /* fixed width */
+    padding-top: 3rem;
+    padding-bottom: 3rem;
 }
 
 .bg-overlay { 
@@ -23,8 +21,8 @@ body, html {
 /* === SIGN-IN STYLES === */
 
 #signin-screen {
-    height: 1580px;        /* fixed height */
-    width: 1350px;         /* fixed width */
+    height: 100vh;
+    width: 100vw;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -37,7 +35,7 @@ body, html {
 #signin-screen .card {
     background-color: #ffffff;
     border-radius: 1.25rem;
-    width: 340px;           /* moved from inline */
+    width: 340px;
     padding: 2rem;
     box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -65,9 +63,9 @@ body, html {
 }
 
 /* Buttons for POS pages */
-.btn.bg-pos-green {
-    background-color: #28a745;
-    color: white;
+.btn.bg-pos {
+    background-color: #91b9f3;
+    color: black;
     font-weight: 600;
     padding: 0.5rem 1rem;
     box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
@@ -79,7 +77,7 @@ body, html {
 }
 
 .card-header.bg-success {
-    background-color: #198754;
+    background-color: #2837a7;
     color: white;
 }
 
@@ -99,14 +97,28 @@ body, html {
 /* POS Main content */
 #app-content {
     display: none;
-    height: 1580px;      /* fixed height */
-    width: 1350px;       /* fixed width */
-    padding: 2rem 0.5rem;
+    padding: 4rem 0.5rem 2rem;  /* added top padding to avoid overlap with fixed nav */
 }
 
-/* Navbar */
+/* === NAVBAR === */
 #main-nav {
-    display: none;  /* hidden initially */
+    position: fixed;              /* stay fixed at the top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;               /* above everything */
+    background-color: #2837a7;   /* ensure visible even over content */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    display: none;               /* hidden initially */
+}
+
+#main-nav .navbar-nav .nav-link {
+    color: white !important;
+    font-weight: 500;
+}
+
+#main-nav .navbar-nav .nav-link:hover {
+    color: #ffd700 !important;   /* gold hover effect */
 }
 
 /* Small fade-in animation */

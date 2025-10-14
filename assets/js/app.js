@@ -1,3 +1,8 @@
+import { loadCustomerTable } from "../../controller/CustomerController.js";
+import { loadItemTable } from "../../controller/ItemController.js";
+import { initializeOrderPage } from "../../controller/OrderController.js";
+
+
 $(document).ready(() => {
     // SIGN-IN logic
     $("#btn-signin").click(() => {
@@ -10,8 +15,8 @@ $(document).ready(() => {
             return;
         }
 
-        // Only allow: admin / akila123
-        if (username === "admin" && password === "akila123") {
+        // Only allow: akila / akila123
+        if (username === "akila" && password === "akila123") {
             // Hide sign-in screen
             $("#signin-screen").hide();
             $("#main-nav").show();

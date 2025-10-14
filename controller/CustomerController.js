@@ -1,20 +1,26 @@
-const loadCustomerTable = (customers = customer_array) => {
-    $("#customer-table-body").empty();
-    customers.forEach((customer, index) => {
-        const tr = `
-            <tr>
-                <td>${customer.id}</td>
-                <td>${customer.name}</td>
-                <td>${customer.address}</td>
-                <td>${parseFloat(customer.salary).toFixed(2)}</td>
-                <td>
-                    <button class="btn btn-warning btn-sm btn-edit-customer" data-index="${index}">Edit</button>
-                    <button class="btn btn-danger btn-sm btn-delete-customer" data-index="${index}">Delete</button>
-                </td>
-            </tr>`;
-        $("#customer-table-body").append(tr);
-    });
-};
+import Customer from "../model/Customer.js";
+import { generateNextID } from "../model/Util.js";
+import { customer_array, searchCustomers, getAllCustomers } from "../db/DB.js";
+
+export function loadCustomerTable(customers = customer_array) {
+  $("#customer-table-body").empty();
+  customers.forEach((customer, index) => {
+    const tr = `
+      <tr>
+        <td>${customer.id}</td>
+        <td>${customer.name}</td>
+        <td>${customer.address}</td>
+        <td>${parseFloat(customer.salary).toFixed(2)}</td>
+        <td>
+          <button class="btn btn-warning btn-sm btn-edit-customer" data-index="${index}">Edit</button>
+          <button class="btn btn-danger btn-sm btn-delete-customer" data-index="${index}">Delete</button>
+        </td>
+      </tr>`;
+    $("#customer-table-body").append(tr);
+  });
+}
+
+
 
 // open modal
 $("#btn-customer-modal-open").click(() => {

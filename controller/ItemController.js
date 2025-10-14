@@ -1,21 +1,26 @@
+import Item from "../model/Item.js";
+import { generateNextID } from "../model/Util.js";
+import { item_array, searchItems, getAllItems } from "../db/DB.js";
 
-const loadItemTable = (items = item_array) => {
-    $("#item-table-body").empty();
-    items.forEach((item, index) => {
-        const tr = `
-            <tr>
-                <td>${item.code}</td>
-                <td>${item.name}</td>
-                <td>${parseFloat(item.price).toFixed(2)}</td>
-                <td>${item.quantity}</td>
-                <td>
-                    <button class="btn btn-warning btn-sm btn-edit-item" data-index="${index}">Edit</button>
-                    <button class="btn btn-danger btn-sm btn-delete-item" data-index="${index}">Delete</button>
-                </td>
-            </tr>`;
-        $("#item-table-body").append(tr);
-    });
-};
+export function loadItemTable(items = item_array) {
+  $("#item-table-body").empty();
+  items.forEach((item, index) => {
+    const tr = `
+      <tr>
+        <td>${item.code}</td>
+        <td>${item.name}</td>
+        <td>${parseFloat(item.price).toFixed(2)}</td>
+        <td>${item.quantity}</td>
+        <td>
+          <button class="btn btn-warning btn-sm btn-edit-item" data-index="${index}">Edit</button>
+          <button class="btn btn-danger btn-sm btn-delete-item" data-index="${index}">Delete</button>
+        </td>
+      </tr>`;
+    $("#item-table-body").append(tr);
+  });
+}
+
+
 
 // Open Add Item modal
 $("#btn-item-modal-open").click(() => {
