@@ -1,5 +1,4 @@
 /* General styles */
-
 body, html { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
 
 .page { padding-top: 1rem; padding-bottom: 1rem; }
@@ -9,6 +8,50 @@ body, html { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Se
 .mw-450 { max-width: 450px; }
 
 .table td, .table th { vertical-align: middle; }
+
+/* === SIGN-IN STYLES === */
+
+#signin-screen {
+  background: linear-gradient(135deg, #28a745 0%, #65c36b 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: fadeIn 0.8s ease;
+}
+
+#signin-screen .card {
+  background-color: #ffffff;
+  border-radius: 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#signin-screen .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#signin-form .form-control:focus {
+  border-color: #28a745;
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+#btn-signin {
+  border: none;
+  transition: all 0.2s ease;
+}
+
+#btn-signin:hover {
+  background-color: #218838 !important;
+  transform: scale(1.03);
+}
+
+/* Small fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* === END SIGN-IN STYLES === */
+
+
 
 /* responsive  */
 @media (max-width: 767px) {
