@@ -1,27 +1,40 @@
-
 $(document).ready(() => {
-    // SIGN IN logic (simple client-side)
+    // SIGN-IN logic
     $("#btn-signin").click(() => {
-        const user = $("#signin-username").val() || "Guest";
-        const pass = $("#signin-password").val() || "";
-        // Demo: accept any credentials
-        if (!user) { alert("Enter username"); return; }
-        // Hide signin, show app
-        $("#signin-screen").hide();
-        $("#main-nav").show();
-        $("#app-content").show();
-        $("#current-user").text(user);
-        // show home
-        $(".page").hide();
-        $("#home-page").show();
-        $(".nav-link").removeClass("active");
-        $(`[data-target="home-page"]`).addClass("active");
+        const username = $("#signin-username").val().trim();
+        const password = $("#signin-password").val().trim();
+
+        // Simple validation
+        if (!username || !password) {
+            alert("Please enter both username and password.");
+            return;
+        }
+
+        // Only allow: admin / akila123
+        if (username === "admin" && password === "akila123") {
+            // Hide sign-in screen
+            $("#signin-screen").hide();
+            $("#main-nav").show();
+            $("#app-content").show();
+            $("#current-user").text(username);
+
+            // Show home page by default
+            $(".page").hide();
+            $("#home-page").show();
+
+            $(".nav-link").removeClass("active");
+            $(`[data-target="home-page"]`).addClass("active");
+        } else {
+            // Invalid credentials
+            alert("Invalid username or password. Try again!");
+        }
     });
 
-    // Logout
+    // LOGOUT logic
     $("#btn-logout").click(() => {
-        if (!confirm("Logout?")) return;
-        // clear and return to signin
+        if (!confirm("Are you sure you want to log out?")) return;
+
+        // Clear inputs and return to sign-in
         $("#signin-username").val("");
         $("#signin-password").val("");
         $("#signin-screen").show();
@@ -30,29 +43,31 @@ $(document).ready(() => {
         $("#current-user").text("");
     });
 
-    // Navbar navigation
+    // NAVBAR navigation
     $(".nav-link, .navbar-brand").click(function (e) {
         e.preventDefault();
+
         $(".nav-link").removeClass("active");
         $(this).addClass("active");
+
         $(".page").hide();
         const target = $(this).data("target");
         $(`#${target}`).fadeIn(200);
 
-        if (target === 'customer-page') {
-            loadCustomerTable();
-        }
-        if (target === 'item-page') {
-            loadItemTable();
-        }
-        if (target === 'order-page') {
-            initializeOrderPage();
-        }
+        // Load specific controller logic
+        if (target === 'customer-page') loadCustomerTable();
+        if (target === 'item-page') loadItemTable();
+        if (target === 'order-page') initializeOrderPage();
     });
 
-    // For accessibility: press Enter in search inputs triggers search
-    $("#customer-search-input").keypress(function(e){ if(e.which===13) $("#btn-customer-search").click(); });
-    $("#item-search-input").keypress(function(e){ if(e.which===13) $("#btn-item-search").click(); });
-    $("#order-search-input").keypress(function(e){ if(e.which===13) $("#btn-order-search").click(); });
+    // ENTER key triggers search for accessibility
+    $("#customer-search-input").keypress(function (e) {
+        if (e.which === 13) $("#btn-customer-search").click();
+    });
+    $("#item-search-input").keypress(function (e) {
+        if (e.which === 13) $("#btn-item-search").click();
+    });
+    $("#order-search-input").keypress(function (e) {
+        if (e.which === 13) $("#btn-order-search").click();
+    });
 });
-
