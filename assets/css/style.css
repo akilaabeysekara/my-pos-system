@@ -1,64 +1,126 @@
 /* General styles */
-body, html { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+body, html { 
+    height: 100%; 
+    margin: 0; 
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; 
+}
 
-.page { padding-top: 1rem; padding-bottom: 1rem; }
+.page { 
+    padding-top: 1rem; 
+    padding-bottom: 1rem; 
+    height: 1580px;      /* fixed height */
+    width: 1350px;       /* fixed width */
+}
 
-.bg-overlay { background: linear-gradient(0deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15)); }
+.bg-overlay { 
+    background: linear-gradient(0deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15)); 
+}
 
 .mw-450 { max-width: 450px; }
 
 .table td, .table th { vertical-align: middle; }
 
-
-
 /* === SIGN-IN STYLES === */
 
 #signin-screen {
-  background: linear-gradient(135deg, #98b6fd 0%, #3366ca 100%);
-  background-repeat: no-repeat;
-  background-size: cover;
-  animation: fadeIn 0.8s ease;
+    height: 1580px;        /* fixed height */
+    width: 1350px;         /* fixed width */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #98b6fd 0%, #3366ca 100%);
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: fadeIn 0.8s ease;
 }
 
 #signin-screen .card {
-  background-color: #ffffff;
-  border-radius: 1.25rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #ffffff;
+    border-radius: 1.25rem;
+    width: 340px;           /* moved from inline */
+    padding: 2rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 #signin-screen .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 #signin-form .form-control:focus {
-  border-color: #111ecd;
-  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    border-color: #111ecd;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
 }
 
 #btn-signin {
-  border: none;
-  transition: all 0.2s ease;
+    border: none;
+    transition: all 0.2s ease;
 }
 
 #btn-signin:hover {
-  background-color: #111ecd !important;
-  color: white !important;
-  transform: scale(1.03);
+    background-color: #111ecd !important;
+    color: white !important;
+    transform: scale(1.03);
+}
+
+/* Buttons for POS pages */
+.btn.bg-pos-green {
+    background-color: #28a745;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+}
+
+/* Cards and headers */
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+}
+
+.card-header.bg-success {
+    background-color: #198754;
+    color: white;
+}
+
+.modal-content {
+    border-radius: 0.5rem;
+}
+
+.modal-header {
+    border-bottom: none;
+}
+
+.modal-header.bg-primary {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* POS Main content */
+#app-content {
+    display: none;
+    height: 1580px;      /* fixed height */
+    width: 1350px;       /* fixed width */
+    padding: 2rem 0.5rem;
+}
+
+/* Navbar */
+#main-nav {
+    display: none;  /* hidden initially */
 }
 
 /* Small fade-in animation */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-/* === END SIGN-IN STYLES === */
-
-
 
 /* responsive  */
 @media (max-width: 767px) {
-  .mw-450 { margin: 0 1rem; }
-  #main-nav .navbar-nav { text-align: center; }
+    .mw-450 { margin: 0 1rem; }
+    #main-nav .navbar-nav { text-align: center; }
+    .page, #signin-screen, #app-content { 
+        width: 100%; 
+        height: auto; 
+    }
 }
-
