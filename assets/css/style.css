@@ -9,10 +9,12 @@ body, html { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Se
 
 .table td, .table th { vertical-align: middle; }
 
+
+
 /* === SIGN-IN STYLES === */
 
 #signin-screen {
-  background: linear-gradient(135deg, #28a745 0%, #65c36b 100%);
+  background: linear-gradient(135deg, #98b6fd 0%, #3366ca 100%);
   background-repeat: no-repeat;
   background-size: cover;
   animation: fadeIn 0.8s ease;
@@ -30,7 +32,7 @@ body, html { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Se
 }
 
 #signin-form .form-control:focus {
-  border-color: #28a745;
+  border-color: #111ecd;
   box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
 }
 
@@ -40,7 +42,8 @@ body, html { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Se
 }
 
 #btn-signin:hover {
-  background-color: #218838 !important;
+  background-color: #111ecd !important;
+  color: white !important;
   transform: scale(1.03);
 }
 
