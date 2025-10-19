@@ -2,7 +2,7 @@
 import Customer from "../model/Customer.js";
 import Item from "../model/Item.js";
 import Order from "../model/Order.js";
-import OrderDetail from "../model/OrderDetail.js";
+import OrderDetails from "../model/OrderDetails.js";
 import { generateNextID } from "../model/Util.js";
 
 // In-memory data arrays (like tables)
@@ -33,7 +33,7 @@ order_array.push(new Order(
   300.00,
   300.00,
   0,
-  [ new OrderDetail("P001", "Sugar 1Kg", 150, 2, 300) ]
+  [ new OrderDetails("P001", "Sugar 1Kg", 150, 2, 300) ]
 ));
 
 order_array.push(new Order(
@@ -45,7 +45,7 @@ order_array.push(new Order(
   1120.00,
   1200.00,
   80.00,
-  [ new OrderDetail("P004", "Coconut Oil 1L", 1200, 1, 1200) ]
+  [ new OrderDetails("P004", "Coconut Oil 1L", 1200, 1, 1200) ]
 ));
 
 /* ------------------------------

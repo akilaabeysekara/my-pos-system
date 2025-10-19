@@ -1,4 +1,4 @@
-export default class OrderDetail {
+export default class OrderDetails {
   constructor(itemCode, itemName, unitPrice, qty, total) {
     this.itemCode = itemCode;
     this.itemName = itemName;
